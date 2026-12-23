@@ -5,7 +5,7 @@ export const SmartWaterPreview = () => (
     <div className="hw-grid-bg" />
     <div className="hw-top-chip">
       <span className="hw-live-dot" />
-      <span>IOT TELEMETRY &amp; PUMP CONTROL</span>
+      <span>AQUAMONITOR • IOT TELEMETRY</span>
     </div>
 
     <svg className="hw-svg" viewBox="0 0 640 320" fill="none" xmlns="http://www.w3.org/2000/svg">

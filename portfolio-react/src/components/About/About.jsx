@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { 
   FaGraduationCap, 
   FaBriefcase, 
@@ -37,57 +37,102 @@ import {
 import rohit2 from '../../Assets/aboutrohit-img.png'
 import './About.css'
 
-const techBadges = [
-  { name: 'STM32', icon: <SiStmicroelectronics color="#38BDF8" /> },
-  { name: 'ESP8266', icon: <SiEspressif color="#c4ff00" /> },
-  { name: 'Arduino', icon: <SiArduino color="#00979D" /> },
-  { name: 'Sensors & Relays', icon: <FaBolt color="#FACC15" /> },
-  { name: 'PCB Fundamentals', icon: <FaMicrochip color="#c4ff00" /> },
-  { name: 'IoT Applications', icon: <FaWifi color="#22D3EE" /> },
-  { name: 'C++', icon: <SiCplusplus color="#00599C" /> },
-  { name: 'React.js', icon: <FaReact color="#61DAFB" /> },
-  { name: 'Next.js', icon: <SiNextdotjs color="#ffffff" /> },
-  { name: 'TypeScript', icon: <SiTypescript color="#3178C6" /> },
-  { name: 'JavaScript', icon: <SiJavascript color="#F7DF1E" /> },
-  { name: 'Node.js', icon: <FaNodeJs color="#68A063" /> },
-  { name: 'Express', icon: <SiExpress color="#ffffff" /> },
-  { name: 'MongoDB', icon: <SiMongodb color="#47A248" /> },
-  { name: 'Tailwind CSS', icon: <SiTailwindcss color="#38BDF8" /> },
-  { name: 'Framer Motion', icon: <SiFramer color="#EA4C89" /> },
-  { name: 'Docker', icon: <FaDocker color="#2496ED" /> },
-  { name: 'Redux Toolkit', icon: <SiRedux color="#764ABC" /> },
-  { name: 'MySQL', icon: <SiMysql color="#4479A1" /> },
-  { name: 'Firebase', icon: <SiFirebase color="#FFCA28" /> },
-  { name: 'Python', icon: <FaPython color="#3776AB" /> },
-  { name: 'Git & GitHub', icon: <FaGitAlt color="#F05032" /> },
+const hardwareBadges = [
+  { name: 'STM32', role: '32-bit MCU', accent: '#38bdf8', icon: <SiStmicroelectronics color="#38bdf8" /> },
+  { name: 'ESP8266', role: 'Wi-Fi SoC', accent: '#c4ff00', icon: <SiEspressif color="#c4ff00" /> },
+  { name: 'Arduino', role: 'Embedded', accent: '#2dd4bf', icon: <SiArduino color="#2dd4bf" /> },
+  { name: 'Sensors & Relays', role: 'Hardware', accent: '#facc15', icon: <FaBolt color="#facc15" /> },
+  { name: 'PCB Fundamentals', role: 'Circuitry', accent: '#c4ff00', icon: <FaMicrochip color="#c4ff00" /> },
+  { name: 'IoT Applications', role: 'Telemetry', accent: '#22d3ee', icon: <FaWifi color="#22d3ee" /> },
+  { name: 'C++', role: 'Firmware', accent: '#60a5fa', icon: <SiCplusplus color="#60a5fa" /> },
+  { name: 'Python', role: 'Scripting', accent: '#38bdf8', icon: <FaPython color="#38bdf8" /> },
+]
+
+const softwareBadges = [
+  { name: 'React.js', role: 'Frontend', accent: '#61dafb', icon: <FaReact color="#61dafb" /> },
+  { name: 'Next.js', role: 'Framework', accent: '#e4e4e7', icon: <SiNextdotjs color="#ffffff" /> },
+  { name: 'TypeScript', role: 'Language', accent: '#3178c6', icon: <SiTypescript color="#60a5fa" /> },
+  { name: 'JavaScript', role: 'Language', accent: '#facc15', icon: <SiJavascript color="#facc15" /> },
+  { name: 'Node.js', role: 'Runtime', accent: '#68a063', icon: <FaNodeJs color="#86efac" /> },
+  { name: 'Express.js', role: 'Backend', accent: '#e4e4e7', icon: <SiExpress color="#ffffff" /> },
+  { name: 'MongoDB', role: 'Database', accent: '#47a248', icon: <SiMongodb color="#4ade80" /> },
+  { name: 'Tailwind CSS', role: 'Styling', accent: '#38bdf8', icon: <SiTailwindcss color="#38bdf8" /> },
+  { name: 'Framer Motion', role: 'Motion', accent: '#f472b6', icon: <SiFramer color="#f472b6" /> },
+  { name: 'Docker', role: 'DevOps', accent: '#2496ed', icon: <FaDocker color="#38bdf8" /> },
+  { name: 'Redux Toolkit', role: 'State', accent: '#a78bfa', icon: <SiRedux color="#a78bfa" /> },
+  { name: 'MySQL', role: 'Database', accent: '#4479a1', icon: <SiMysql color="#60a5fa" /> },
+  { name: 'Firebase', role: 'Cloud', accent: '#fbbf24', icon: <SiFirebase color="#fbbf24" /> },
+  { name: 'Git & GitHub', role: 'Version Ctrl', accent: '#fb7185', icon: <FaGitAlt color="#fb7185" /> },
 ]
 
 const skillDomains = [
   {
+    id: '01',
+    group: 'hardware',
+    tag: 'Hardware',
+    accent: '#facc15',
     icon: <FaBolt />,
     title: 'Electronics Fundamentals',
+    subtitle: 'Circuit basics, components, relay switching, and PCB concepts.',
     items: ['Electronic Components', 'Sensors', 'Relays', 'PCB Fundamentals', 'Basic Circuit Concepts']
   },
   {
+    id: '02',
+    group: 'hardware',
+    tag: 'Embedded & IoT',
+    accent: '#22d3ee',
     icon: <FaMicrochip />,
     title: 'Embedded Systems & IoT',
-    items: ['Microcontrollers', 'STM32', 'ESP8266', 'Arduino', 'Sensor Interfacing', 'IoT Applications']
+    subtitle: 'Microcontroller programming, sensor interfacing, and smart automation.',
+    items: ['STM32', 'ESP8266', 'Arduino', 'Microcontrollers', 'Ultrasonic Sensors', 'IR Sensors', 'Flow Sensors', 'Sensor Interfacing', 'IoT Applications']
   },
   {
+    id: '03',
+    group: 'software',
+    tag: 'Software',
+    accent: '#c4ff00',
     icon: <FaCode />,
-    title: 'Software & Web Stack',
-    items: ['Java (Basic)', 'C++', 'JavaScript', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs']
+    title: 'Programming & Software Dev',
+    subtitle: 'End-to-end web development with modern JavaScript and REST APIs.',
+    items: ['JavaScript', 'C++', 'Java (Basic)', 'HTML5', 'CSS3', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Bootstrap']
   },
   {
+    id: '04',
+    group: 'software',
+    tag: 'Platforms',
+    accent: '#a78bfa',
+    icon: <FaLaptopCode />,
+    title: 'Tools & Platforms',
+    subtitle: 'Version control, real-time sockets, AI APIs, and cloud deployment.',
+    items: ['Git', 'GitHub', 'VS Code', 'Socket.IO', 'Cloudinary', 'Gemini AI', 'Vercel', 'Render']
+  },
+  {
+    id: '05',
+    group: 'foundations',
+    tag: 'CS Core',
+    accent: '#38bdf8',
     icon: <FaProjectDiagram />,
     title: 'Core Computer Science',
+    subtitle: 'Strong engineering fundamentals for scalable problem solving.',
     items: ['DSA', 'OOP', 'DBMS', 'Computer Networks', 'Operating Systems', 'SDLC', 'Debugging']
   },
   {
+    id: '06',
+    group: 'foundations',
+    tag: 'Interpersonal',
+    accent: '#4ade80',
     icon: <FaUsers />,
     title: 'Soft Skills',
+    subtitle: 'Collaborative engineering mindset across teams and deadlines.',
     items: ['Problem Solving', 'Analytical Thinking', 'Communication', 'Team Collaboration', 'Leadership', 'Adaptability']
   }
+]
+
+const skillFilters = [
+  { id: 'all', label: 'All (6)' },
+  { id: 'hardware', label: 'Hardware & IoT' },
+  { id: 'software', label: 'Software & Tools' },
+  { id: 'foundations', label: 'Core & Soft Skills' }
 ]
 
 const educationList = [
@@ -114,20 +159,23 @@ const educationList = [
 const experienceList = [
   {
     period: 'Jan 2026 – Feb 2026',
+    mode: 'Offline',
     role: 'Full Stack Developer Intern',
     company: 'Pravara Infotech, Sangamner',
     summary: 'Developed responsive full-stack web apps using HTML, CSS, JavaScript, Node.js, Express.js, and MongoDB. Designed databases, implemented CRUD operations, and collaborated on debugging and optimization.'
   },
   {
     period: 'Nov 2025 – Dec 2025',
+    mode: 'Remote',
     role: 'Web Development Intern',
-    company: 'Web Stack Academy, Remote',
+    company: 'Web Stack Academy',
     summary: 'Built responsive websites using HTML, CSS, JavaScript, and Bootstrap while applying modern practices for performance, usability, and cross-browser compatibility.'
   },
   {
     period: 'Sep 2025 – Oct 2025',
+    mode: 'Remote',
     role: 'Frontend Developer Intern',
-    company: 'CodeAlpha, Remote',
+    company: 'CodeAlpha',
     summary: 'Developed interactive and responsive user interfaces using HTML5, CSS3, and JavaScript. Debugged frontend issues and improved website functionality.'
   }
 ]
@@ -135,6 +183,11 @@ const experienceList = [
 const About = () => {
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, { once: true, amount: 0.1 })
+  const [skillFilter, setSkillFilter] = useState('all')
+
+  const visibleDomains = skillFilter === 'all'
+    ? skillDomains
+    : skillDomains.filter((d) => d.group === skillFilter)
 
   return (
     <section id="about" className="about-section" ref={sectionRef}>
@@ -288,6 +341,7 @@ const About = () => {
                   <span className="timeline-dot" />
                   <div className="timeline-meta">
                     <span className="timeline-period">{exp.period}</span>
+                    {exp.mode && <span className="timeline-score">{exp.mode}</span>}
                   </div>
                   <h4 className="timeline-heading">{exp.role}</h4>
                   <p className="timeline-sub">{exp.company}</p>
@@ -333,63 +387,161 @@ const About = () => {
 
         {/* Hardware, Embedded & Software Skills Matrix */}
         <div className="skills-domains-wrapper">
-          <div className="marquee-header">
-            <span className="marquee-label">Hardware, Embedded &amp; Software Skillset</span>
-            <div className="marquee-line" />
-          </div>
+          <div className="skills-matrix-header">
+            <div className="skills-matrix-heading">
+              <span className="career-panel-tag">Technical Matrix</span>
+              <h3 className="skills-matrix-title">
+                Hardware, Embedded &amp; <span className="neon-text">Software</span> Skillset
+              </h3>
+              <p className="skills-matrix-subtitle">
+                Cross-disciplinary expertise spanning circuit fundamentals, microcontrollers, full-stack development, and cloud deployment.
+              </p>
+            </div>
 
-          <div className="skills-domains-grid">
-            {skillDomains.map((domain, idx) => (
-              <motion.div
-                key={idx}
-                className="domain-skill-card glass-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-              >
-                <div className="domain-card-head">
-                  <span className="domain-icon">{domain.icon}</span>
-                  <h4 className="domain-title">{domain.title}</h4>
-                </div>
-                <div className="domain-pill-list">
-                  {domain.items.map((item, iIdx) => (
-                    <span key={iIdx} className="domain-pill">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Infinite Tech Stack Marquee */}
-        <div className="marquee-wrapper">
-          <div className="marquee-header">
-            <span className="marquee-label">Core Technologies, Microcontrollers &amp; Ecosystem</span>
-            <div className="marquee-line" />
-          </div>
-
-          <div className="marquee-container">
-            <div className="marquee-track">
-              {/* Track set 1 */}
-              {techBadges.map((badge, idx) => (
-                <div key={`track1-${idx}`} className="tech-marquee-badge">
-                  <span className="tech-icon">{badge.icon}</span>
-                  <span className="tech-name">{badge.name}</span>
-                </div>
-              ))}
-              {/* Duplicate track set 2 for seamless infinite loop */}
-              {techBadges.map((badge, idx) => (
-                <div key={`track2-${idx}`} className="tech-marquee-badge">
-                  <span className="tech-icon">{badge.icon}</span>
-                  <span className="tech-name">{badge.name}</span>
-                </div>
+            <div className="skills-filter-bar" role="tablist" aria-label="Filter skill categories">
+              {skillFilters.map((filter) => (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={skillFilter === filter.id}
+                  onClick={() => setSkillFilter(filter.id)}
+                  className={`skills-filter-chip ${skillFilter === filter.id ? 'is-active' : ''}`}
+                >
+                  {filter.label}
+                </button>
               ))}
             </div>
           </div>
+
+          <motion.div className="skills-domains-grid" layout>
+            <AnimatePresence mode="popLayout">
+              {visibleDomains.map((domain) => (
+                <motion.article
+                  key={domain.id}
+                  layout
+                  className="domain-skill-card glass-card"
+                  style={{ '--domain-accent': domain.accent }}
+                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <div className="domain-top-accent" aria-hidden="true" />
+
+                  <div className="domain-card-top">
+                    <div className="domain-icon">{domain.icon}</div>
+                    <div className="domain-meta-right">
+                      <span className="domain-tag-badge">{domain.tag}</span>
+                      <span className="domain-index">{domain.id}</span>
+                    </div>
+                  </div>
+
+                  <h4 className="domain-title">{domain.title}</h4>
+                  <p className="domain-subtitle">{domain.subtitle}</p>
+
+                  <div className="domain-divider" />
+
+                  <div className="domain-pill-list">
+                    {domain.items.map((item, iIdx) => (
+                      <span key={iIdx} className="domain-pill">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="domain-card-footer">
+                    <span className="domain-count-dot" />
+                    <span>{domain.items.length} core competencies</span>
+                  </div>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </div>
+
+        {/* Infinite Tech Stack Ecosystem Showcase */}
+        <motion.div
+          className="marquee-wrapper"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="skills-matrix-header ecosystem-header">
+            <div className="skills-matrix-heading">
+              <span className="career-panel-tag">Tech Ecosystem</span>
+              <h3 className="skills-matrix-title">
+                Core Technologies, <span className="neon-text">Microcontrollers</span> &amp; Ecosystem
+              </h3>
+              <p className="skills-matrix-subtitle">
+                Every hardware board, sensor protocol, framework, and platform I build with across embedded and web engineering.
+              </p>
+            </div>
+
+            <div className="ecosystem-status-pill">
+              <span className="status-live-dot" />
+              <span>{hardwareBadges.length + softwareBadges.length} Technologies</span>
+            </div>
+          </div>
+
+          <div className="ecosystem-stage glass-card">
+            <div className="domain-top-accent" style={{ '--domain-accent': '#c4ff00' }} aria-hidden="true" />
+            <div className="ecosystem-grid-bg" aria-hidden="true" />
+
+            {/* Row 1: Hardware & Embedded */}
+            <div className="ecosystem-row-group">
+              <div className="ecosystem-row-label">
+                <span className="ecosystem-row-dot" style={{ background: '#22d3ee', boxShadow: '0 0 8px #22d3ee' }} />
+                <span>Hardware, Microcontrollers &amp; Firmware</span>
+              </div>
+              <div className="marquee-container">
+                <div className="marquee-track marquee-slow">
+                  {[...hardwareBadges, ...hardwareBadges].map((badge, idx) => (
+                    <div
+                      key={`hw-${idx}`}
+                      className="tech-marquee-badge"
+                      style={{ '--tech-accent': badge.accent }}
+                    >
+                      <span className="tech-icon">{badge.icon}</span>
+                      <div className="tech-meta">
+                        <span className="tech-name">{badge.name}</span>
+                        <span className="tech-role">{badge.role}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="ecosystem-row-divider" />
+
+            {/* Row 2: Software & Ecosystem */}
+            <div className="ecosystem-row-group">
+              <div className="ecosystem-row-label">
+                <span className="ecosystem-row-dot" style={{ background: '#c4ff00', boxShadow: '0 0 8px #c4ff00' }} />
+                <span>Full-Stack Web, Databases &amp; Cloud Tools</span>
+              </div>
+              <div className="marquee-container">
+                <div className="marquee-track marquee-reverse">
+                  {[...softwareBadges, ...softwareBadges].map((badge, idx) => (
+                    <div
+                      key={`sw-${idx}`}
+                      className="tech-marquee-badge"
+                      style={{ '--tech-accent': badge.accent }}
+                    >
+                      <span className="tech-icon">{badge.icon}</span>
+                      <div className="tech-meta">
+                        <span className="tech-name">{badge.name}</span>
+                        <span className="tech-role">{badge.role}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

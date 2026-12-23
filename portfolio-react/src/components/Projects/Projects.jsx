@@ -9,28 +9,32 @@ const projects = [
   {
     id: "01",
     type: 'software',
-    title: 'NexusAI – AI-Powered Smart Project Management & Team Collaboration Platform',
+    title: 'NexusAI – AI-Powered Project Management Platform',
     category: 'Full Stack MERN',
     urlLabel: 'rohit.dev/projects/01',
-    description: 'Developed a MERN-based project management platform with AI-powered task assistance, team collaboration, authentication, and real-time features.',
+    description: 'Developed a full-stack project management platform with workspaces, team collaboration, task management, and project tracking using the MERN stack.',
+    highlights: [
+      'Integrated Gemini AI, Google and GitHub OAuth, OTP verification, and role-based access control.',
+      'Built REST APIs with MongoDB, Socket.IO, and Cloudinary; deployed using Vercel and Render.'
+    ],
     customPreview: <NexusAIPreview />,
-    tags: ['Node.js', 'Express.js', 'MongoDB', 'Gemini AI', 'Socket.IO', 'Cloudinary'],
+    tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Gemini AI', 'Socket.IO', 'Cloudinary'],
     liveLink: 'https://nexusai-pm.vercel.app/auth/login',
     githubLink: 'https://github.com/rohitvidhate7/NexusAI'
   },
   {
     id: "02",
     type: 'hardware',
-    title: 'IoT-Based Smart Water Management System',
+    title: 'AquaMonitor – IoT-Based Smart Water Management System',
     category: 'Embedded Systems & IoT',
-    urlLabel: 'hardware://stm32-esp8266/water-iot',
-    description: 'Developed an IoT-based water management system for automated water tank monitoring and motor control, combining embedded sensors and relays with web-based monitoring.',
+    urlLabel: 'hardware://stm32-esp8266/aquamonitor',
+    description: 'Designed an IoT-based water management system for automated water tank monitoring and motor control, combining embedded sensors and relays with the MERN stack.',
     highlights: [
-      'Used STM32, water-level sensors, flow sensors, and relay modules to monitor tank levels and control pump operation.',
-      'Designed ESP8266 connectivity for real-time water consumption monitoring, tank status tracking, and alerts via a web dashboard.'
+      'Integrated STM32, water-level sensors, flow sensors, and relay modules for tank monitoring and pump operation.',
+      'Planned real-time water consumption tracking, tank status monitoring, and alerts through a web dashboard.'
     ],
     customPreview: <SmartWaterPreview />,
-    tags: ['STM32', 'ESP8266', 'Sensors', 'Relay Module', 'Embedded Systems', 'IoT'],
+    tags: ['STM32', 'ESP8266', 'Sensors', 'Relay Modules', 'MERN Stack', 'IoT'],
     githubLink: 'https://github.com/rohitvidhate7'
   },
   {
@@ -54,9 +58,12 @@ const projects = [
     title: 'Hospital Management System',
     category: 'Full Stack Web App',
     urlLabel: 'rohit.dev/projects/04',
-    description: 'Developed a full-stack hospital management system to manage patients, doctors, appointments, and billing using MongoDB.',
+    description: 'Developed a web application to manage patients, doctors, appointments, and billing with a responsive user interface.',
+    highlights: [
+      'Designed MongoDB collections and implemented CRUD operations across patients, staff, and billing workflows.'
+    ],
     customPreview: <HospitalPreview />,
-    tags: ['React', 'Express', 'MongoDB', 'Node.js', 'REST API'],
+    tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'JavaScript'],
     liveLink: 'https://github.com/rohitvidhate7/Hospital-Management-System',
     githubLink: 'https://github.com/rohitvidhate7/Hospital-Management-System'
   },
