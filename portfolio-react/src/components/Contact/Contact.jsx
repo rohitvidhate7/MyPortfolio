@@ -103,7 +103,7 @@ const Contact = () => {
             Let's Build Something <span className="neon-text">Great</span>
           </h2>
           <p className="section-subtitle">
-            Have a project in mind, an internship or full-time opportunity, or just want to connect? My inbox is always open.
+            Have a project in mind, a software, embedded systems, or IoT opportunity, or just want to connect? My inbox is always open.
           </p>
         </div>
 
@@ -149,7 +149,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <span className="method-label">Location</span>
-                    <span className="method-val">Nashik, Maharashtra, India</span>
+                    <span className="method-val">Ahilyanagar &amp; Nashik, Maharashtra, India</span>
                   </div>
                 </div>
 

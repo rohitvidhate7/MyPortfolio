@@ -1,44 +1,92 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
-import nexus from '../../Assets/project-management-software-blog-1024x578-1.jpeg'
-import HMS from '../../Assets/HMSimg.png'
-import RMS from '../../Assets/RMSimg.webp'
+import { FaGithub, FaExternalLinkAlt, FaMicrochip, FaCheckCircle } from 'react-icons/fa'
+import { SmartWaterPreview, IrAutomationPreview } from './HardwarePreviews'
+import { NexusAIPreview, HospitalPreview, RestaurantPreview } from './SoftwarePreviews'
 import './Projects.css'
 
 const projects = [
   {
     id: "01",
+    type: 'software',
     title: 'NexusAI – AI-Powered Smart Project Management & Team Collaboration Platform',
     category: 'Full Stack MERN',
+    urlLabel: 'rohit.dev/projects/01',
     description: 'Developed a MERN-based project management platform with AI-powered task assistance, team collaboration, authentication, and real-time features.',
-    image: nexus,
-    tags: ['Node.js', 'Express.js', 'MongoDB', 'Gemini AI','Socket.IO'],
+    customPreview: <NexusAIPreview />,
+    tags: ['Node.js', 'Express.js', 'MongoDB', 'Gemini AI', 'Socket.IO', 'Cloudinary'],
     liveLink: 'https://nexusai-pm.vercel.app/auth/login',
     githubLink: 'https://github.com/rohitvidhate7/NexusAI'
   },
   {
     id: "02",
+    type: 'hardware',
+    title: 'IoT-Based Smart Water Management System',
+    category: 'Embedded Systems & IoT',
+    urlLabel: 'hardware://stm32-esp8266/water-iot',
+    description: 'Developed an IoT-based water management system for automated water tank monitoring and motor control, combining embedded sensors and relays with web-based monitoring.',
+    highlights: [
+      'Used STM32, water-level sensors, flow sensors, and relay modules to monitor tank levels and control pump operation.',
+      'Designed ESP8266 connectivity for real-time water consumption monitoring, tank status tracking, and alerts via a web dashboard.'
+    ],
+    customPreview: <SmartWaterPreview />,
+    tags: ['STM32', 'ESP8266', 'Sensors', 'Relay Module', 'Embedded Systems', 'IoT'],
+    githubLink: 'https://github.com/rohitvidhate7'
+  },
+  {
+    id: "03",
+    type: 'hardware',
+    title: 'Light & Fan Control Using IR Sensor',
+    category: 'Embedded Home Automation',
+    urlLabel: 'hardware://arduino/ir-automation',
+    description: 'Developed an embedded home automation system to control lights and fans wirelessly using an IR sensor, remote control, and relay module.',
+    highlights: [
+      'Integrated Arduino with an IR receiver sensor and relay modules for reliable appliance switching.',
+      'Demonstrated core home automation, signal decoding, and embedded circuit control concepts.'
+    ],
+    customPreview: <IrAutomationPreview />,
+    tags: ['Arduino', 'IR Sensor', 'Relay Module', 'Remote Control', 'Embedded Systems'],
+    githubLink: 'https://github.com/rohitvidhate7'
+  },
+  {
+    id: "04",
+    type: 'software',
     title: 'Hospital Management System',
     category: 'Full Stack Web App',
+    urlLabel: 'rohit.dev/projects/04',
     description: 'Developed a full-stack hospital management system to manage patients, doctors, appointments, and billing using MongoDB.',
-    image: HMS,
+    customPreview: <HospitalPreview />,
     tags: ['React', 'Express', 'MongoDB', 'Node.js', 'REST API'],
     liveLink: 'https://github.com/rohitvidhate7/Hospital-Management-System',
     githubLink: 'https://github.com/rohitvidhate7/Hospital-Management-System'
   },
   {
-    id: "03",
+    id: "05",
+    type: 'software',
     title: 'Restaurant Management System',
-    category: 'Full Stack Web App ',
+    category: 'Full Stack Web App',
+    urlLabel: 'rohit.dev/projects/05',
     description: 'Developed a restaurant management system for handling orders, billing, inventory, and menu management with MongoDB.',
-    image: RMS,
+    customPreview: <RestaurantPreview />,
     tags: ['React', 'Express', 'MongoDB', 'Node.js', 'REST API'],
     liveLink: 'https://github.com/rohitvidhate7/React-Restaurant-Project',
     githubLink: 'https://github.com/rohitvidhate7/React-Restaurant-Project'
   }
 ]
 
+const filterTabs = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'hardware', label: 'Hardware & IoT' },
+  { id: 'software', label: 'Full Stack' }
+]
+
 const Projects = () => {
+  const [activeFilter, setActiveFilter] = useState('all')
+
+  const filteredProjects = activeFilter === 'all'
+    ? projects
+    : projects.filter((project) => project.type === activeFilter)
+
   return (
     <section id="projects" className="projects-section">
       <div className="container">
@@ -52,14 +100,30 @@ const Projects = () => {
             Featured <span className="neon-text">Projects</span>
           </h2>
           <p className="section-subtitle">
-            A hand-picked selection of full-stack web applications, interactive experiments, and production-ready platforms.
+            A curated mix of full-stack web applications, embedded hardware prototypes, and IoT automation systems.
           </p>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div className="projects-filter-tabs">
+          {filterTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveFilter(tab.id)}
+              className={`projects-filter-btn ${activeFilter === tab.id ? 'is-active' : ''}`}
+            >
+              {tab.id === 'hardware' && <FaMicrochip className="filter-tab-icon" />}
+              <span>{tab.label}</span>
+            </button>
+          ))}
         </div>
 
         {/* Alternating Zigzag Project Showcase */}
         <div className="projects-zigzag-container">
-          {projects.map((project, index) => {
+          {filteredProjects.map((project, index) => {
             const isReversed = index % 2 !== 0
+            const primaryHref = project.liveLink || project.githubLink
 
             return (
               <motion.article 
@@ -73,10 +137,10 @@ const Projects = () => {
                 {/* Mockup Preview Column */}
                 <div className="project-preview-col">
                   <a 
-                    href={project.liveLink} 
+                    href={primaryHref} 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className="preview-browser-frame"
+                    className="preview-browser-frame is-hardware-frame"
                   >
                     <div className="browser-header">
                       <div className="browser-dots">
@@ -84,18 +148,22 @@ const Projects = () => {
                         <span className="dot dot-yellow" />
                         <span className="dot dot-green" />
                       </div>
-                      <span className="browser-url">rohit.dev/projects/{project.id}</span>
+                      <span className="browser-url">{project.urlLabel}</span>
                     </div>
 
                     <div className="preview-image-wrapper">
-                      <img 
-                        src={project.image} 
-                        alt={project.title} 
-                        className="preview-img" 
-                      />
+                      {project.customPreview ? (
+                        project.customPreview
+                      ) : (
+                        <img 
+                          src={project.image} 
+                          alt={project.title} 
+                          className="preview-img" 
+                        />
+                      )}
                       <div className="preview-hover-overlay">
                         <span className="preview-view-btn">
-                          View Project <FaExternalLinkAlt />
+                          {project.type === 'hardware' ? 'Explore Profile' : 'View Project'} <FaExternalLinkAlt />
                         </span>
                       </div>
                     </div>
@@ -106,17 +174,30 @@ const Projects = () => {
                 <div className="project-details-col">
                   <div className="project-meta-top">
                     <span className="project-counter-tag">{project.id}</span>
-                    <span className="project-category-badge">{project.category}</span>
+                    <span className={`project-category-badge ${project.type === 'hardware' ? 'is-hw-badge' : ''}`}>
+                      {project.type === 'hardware' && <FaMicrochip />}
+                      {project.category}
+                    </span>
                   </div>
 
                   <h3 className="project-main-title">
-                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
+                    <a href={primaryHref} target="_blank" rel="noopener noreferrer">
                       {project.title}
                     </a>
                   </h3>
 
                   <div className="project-desc-card">
                     <p>{project.description}</p>
+                    {project.highlights && (
+                      <ul className="project-highlights-list">
+                        {project.highlights.map((item, hIdx) => (
+                          <li key={hIdx}>
+                            <FaCheckCircle className="hw-check-icon" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
                   {/* Tech stack pills */}
@@ -128,27 +209,47 @@ const Projects = () => {
                     ))}
                   </div>
 
-                  {/* Dual Action Buttons: Live Demo (Accent pill) + GitHub link */}
+                  {/* Action Buttons */}
                   <div className="project-actions-row">
-                    <a 
-                      href={project.liveLink} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="btn-neon project-cta"
-                    >
-                      <span>Live Demo</span>
-                      <FaExternalLinkAlt className="cta-icon" />
-                    </a>
+                    {project.liveLink ? (
+                      <>
+                        <a 
+                          href={project.liveLink} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="btn-neon project-cta"
+                        >
+                          <span>Live Demo</span>
+                          <FaExternalLinkAlt className="cta-icon" />
+                        </a>
 
-                    <a 
-                      href={project.githubLink} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="btn-dark project-github-cta"
-                    >
-                      <FaGithub className="cta-icon" />
-                      <span>GitHub</span>
-                    </a>
+                        <a 
+                          href={project.githubLink} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="btn-dark project-github-cta"
+                        >
+                          <FaGithub className="cta-icon" />
+                          <span>GitHub</span>
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <span className="btn-hw-tag">
+                          <FaMicrochip className="cta-icon" />
+                          <span>Hardware &amp; IoT Build</span>
+                        </span>
+                        <a 
+                          href={project.githubLink} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="btn-dark project-github-cta"
+                        >
+                          <FaGithub className="cta-icon" />
+                          <span>GitHub Profile</span>
+                        </a>
+                      </>
+                    )}
                   </div>
                 </div>
               </motion.article>

@@ -29,7 +29,7 @@ const Footer = () => {
               <span>Available for Opportunities</span>
             </div>
             <h3 className="footer-tagline-text">
-              Transforming complex engineering into sleek digital experiences.
+              Transforming complex engineering into sleek digital &amp; embedded experiences.
             </h3>
           </div>
 

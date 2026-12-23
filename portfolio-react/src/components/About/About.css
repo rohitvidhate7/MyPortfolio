@@ -238,6 +238,201 @@
 }
 
 /* ========================================
+   Career, Education & Hardware Skills Grid
+   ======================================== */
+
+.career-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-bottom: 4.5rem;
+}
+
+.career-panel {
+  padding: 2.25rem;
+  border-radius: var(--radius-xl);
+}
+
+.career-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.career-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background: rgba(196, 255, 0, 0.1);
+  border: 1px solid rgba(196, 255, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neon-lime);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.career-panel-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-lime);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.career-panel-title {
+  font-size: 1.35rem;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+.career-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.career-timeline::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 4px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(196, 255, 0, 0.5), rgba(255, 255, 255, 0.08));
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -1.4rem;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--neon-lime);
+  box-shadow: 0 0 10px rgba(196, 255, 0, 0.55);
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.timeline-score {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--neon-lime);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: rgba(196, 255, 0, 0.08);
+  border: 1px solid rgba(196, 255, 0, 0.22);
+}
+
+.timeline-heading {
+  font-size: 1.02rem;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-sub {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.timeline-desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Skills Domains Matrix */
+.skills-domains-wrapper {
+  margin-bottom: 3.5rem;
+}
+
+.skills-domains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.domain-skill-card {
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+}
+
+.domain-skill-card:hover {
+  border-color: rgba(196, 255, 0, 0.35);
+  transform: translateY(-3px);
+}
+
+.domain-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.domain-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: rgba(196, 255, 0, 0.1);
+  color: var(--neon-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.domain-title {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.domain-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.domain-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ========================================
    Step 2: Infinite Tech Stack Marquee
    ======================================== */
 
@@ -340,6 +535,10 @@
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+  .career-dual-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
   .about-photo-frame {
     max-width: 380px;
   }
@@ -356,6 +555,9 @@
     padding: 4.5rem 0;
   }
   .intro-card {
+    padding: 1.5rem;
+  }
+  .career-panel {
     padding: 1.5rem;
   }
   .intro-highlights {

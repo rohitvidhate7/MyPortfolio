@@ -30,6 +30,14 @@ const services = [
   },
   {
     id: "04",
+    title: "Embedded Systems & IoT Integration",
+    tagline: "Connecting microcontrollers, sensors, and relays with web dashboards.",
+    desc: "Designing practical embedded prototypes and IoT systems that bridge physical hardware with real-time web monitoring. Experience with sensor interfacing, relay-based switching, automated motor control, and basic PCB and circuit fundamentals.",
+    deliverables: ["Microcontroller Prototyping", "Sensor & Relay Interfacing", "Home & Water Automation Systems", "Hardware-to-Web Monitoring"],
+    tools: ["STM32", "ESP8266", "Arduino", "Sensors & Relays", "PCB Fundamentals", "C++"]
+  },
+  {
+    id: "05",
     title: "AI & LLM Integration",
     tagline: "Integrating intelligent LLMs and generative capabilities into web platforms.",
     desc: "Bridging modern full-stack web applications with state-of-the-art AI models. Building conversational agents, intelligent prompt engineering pipelines, and smart automation workflows.",
@@ -37,7 +45,7 @@ const services = [
     tools: ["LangChain", "OpenAI API", "Google Gemini API", "Python", "Vercel AI SDK"]
   },
   {
-    id: "05",
+    id: "06",
     title: "Cloud Deployment & DevOps Basics",
     tagline: "Containerization, automated CI/CD, and rock-solid cloud hosting.",
     desc: "Streamlining application deployment with Docker containerization, cloud infrastructure basics on AWS, and edge deployments on Vercel/Netlify for low latency and high availability.",
@@ -45,7 +53,7 @@ const services = [
     tools: ["Docker", "AWS (EC2/S3)", "Vercel", "Netlify", "GitHub Actions", "Firebase"]
   },
   {
-    id: "06",
+    id: "07",
     title: "Web Performance & Technical SEO",
     tagline: "Ultra-fast load times, Core Web Vitals optimization, and clean indexability.",
     desc: "Auditing and optimizing web applications to achieve 95+ scores on Google Lighthouse. Eliminating layout shifts, code splitting bundles, and structuring semantic markup for top search engine visibility.",
@@ -74,7 +82,7 @@ const Services = () => {
             What We <span className="neon-text">Can Do</span>
           </h2>
           <p className="section-subtitle">
-            Comprehensive full-stack solutions tailored for modern businesses, startups, and innovative digital products.
+            Comprehensive full-stack software and embedded IoT solutions built for reliability, performance, and real-world impact.
           </p>
         </div>
 

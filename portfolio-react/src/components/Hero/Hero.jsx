@@ -35,7 +35,7 @@ const Hero = () => {
         >
           <img 
             src={assets.heroRemoveBg} 
-            alt="Rohit Vidhate - Software Developer" 
+            alt="Rohit Vidhate - Electronics & Computer Engineering and Full Stack Developer" 
             className="hero-portrait-img"
           />
           {/* Bottom vignette blending portrait cleanly into dark background */}
@@ -54,7 +54,7 @@ const Hero = () => {
           <div className="badge-status-dot" />
           <div>
             <span className="badge-subtitle">Available For Opportunities</span>
-            <h3 className="badge-title">Software Developer</h3>
+            <h3 className="badge-title">Full Stack &amp; ECE Dev</h3>
           </div>
         </motion.div>
 
@@ -71,7 +71,7 @@ const Hero = () => {
           </div>
           <div>
             <span className="badge-subtitle">Specialization</span>
-            <h3 className="badge-title">MERN & Full Stack</h3>
+            <h3 className="badge-title">MERN • Embedded • IoT</h3>
           </div>
         </motion.div>
 
